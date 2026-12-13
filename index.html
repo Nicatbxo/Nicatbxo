@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M3U / M3U8 və video axınlarını yükləyin, izləyin və video bitdikdə hədəf keçidə yönləndirin." />
+  <title>StreamGate — M3U & Video Pleyer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">▶</span>
+        <div>
+          <div class="brand-name">StreamGate</div>
+          <div class="brand-sub">M3U / M3U8 &amp; Video Pleyer</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#player-section">Pleyer</a>
+        <a href="#playlist-section">Kanallar</a>
+        <a href="#how-it-works">İş prinsipi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section id="player-section" class="card player-card">
+      <div class="card-header">
+        <h1>Canlı Axın və Video Pleyer</h1>
+        <span id="streamBadge" class="badge">Gözləmədə</span>
+      </div>
+
+      <div class="video-wrap">
+        <video id="videoPlayer" controls playsinline preload="metadata"></video>
+        <div id="endOverlay" class="end-overlay hidden">
+          <div class="end-box">
+            <h3>İzləmə tamamlandı</h3>
+            <p id="endDescription">Video sona çatdı. Aşağıdakı keçid vasitəsilə növbəti səhifəyə keçid edə bilərsiniz.</p>
+            <div class="end-actions">
+              <a id="endTargetLink" class="btn btn-primary" href="https://example.com" target="_blank" rel="noopener noreferrer">
+                Keçidə bax
+              </a>
+              <button id="replayBtn" class="btn btn-secondary" type="button">Yenidən başlat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="statusBar" class="status-bar">M3U / M3U8 faylı seçin, siyahı yapışdırın və ya nümunə siyahını yükləyin.</div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="fileInput">1. Fayl yüklə (.m3u, .m3u8, .mp4, .webm)</label>
+          <input type="file" id="fileInput" accept=".m3u,.m3u8,.mp4,.webm,.ogg,text/plain" />
+        </div>
+
+        <div class="field">
+          <label for="targetUrlInput">2. Video bitəndə açılacaq link (URL)</label>
+          <input type="url" id="targetUrlInput" value="https://example.com" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="m3uTextarea">3. M3U siyahısı və ya birbaşa video / .m3u8 linki</label>
+        <textarea id="m3uTextarea" rows="5" placeholder="#EXTM3U&#10;#EXTINF:-1,Kanal adı&#10;https://example.com/stream.m3u8"></textarea>
+      </div>
+
+      <div class="action-row">
+        <button id="loadBtn" class="btn btn-primary" type="button">Yüklə və Oynat</button>
+        <button id="sampleBtn" class="btn btn-secondary" type="button">Nümunə siyahını yüklə</button>
+        <button id="clearBtn" class="btn btn-ghost" type="button">Təmizlə</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <section id="playlist-section" class="card">
+        <div class="card-header">
+          <h2>Siyahı / Kanallar</h2>
+          <span id="channelCount" class="badge">0 element</span>
+        </div>
+        <div id="channelList" class="channel-list">
+          <div class="empty-state">Hələ kanal və ya video siyahısı yüklənməyib.</div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="card">
+        <h2>İş prinsipi və texniki qeydlər</h2>
+        <ul class="info-list">
+          <li><strong>Fayl və mətn oxuma:</strong> `.m3u`, `.m3u8` siyahılarını və ya lokal `.mp4` fayllarını brauzerdə emal edir.</li>
+          <li><strong>HLS (`hls.js`) dəstəyi:</strong> `.m3u8` axınlarını dəstəkləyən brauzerlərdə oynadır.</li>
+          <li><strong>Son keçid (`ended`):</strong> Video bitdikdə təyin etdiyiniz linki aktivləşdirir (istəsəniz avtomatik yönləndirməni də aça bilərsiniz).</li>
+          <li><strong>HTTP / CORS qeydi:</strong> HTTPS üzərindən işləyən saytlarda (`GitHub Pages` kimi) `http://` linklər və CORS məhdudiyyəti olan axınlar brauzer tərəfindən bloklana bilər.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>StreamGate — Statik veb tətbiq (GitHub Pages uyumlu)</span>
+      <span id="currentYear">2026</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
