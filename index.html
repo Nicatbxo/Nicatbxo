@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M3U Studio — M3U Yaradıcı və Yayım Pleyeri</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="logo">M3U</span>
+        <div>
+          <div class="brand-title">M3U Studio</div>
+          <div class="brand-sub">Siyahı düzəlt, .m3u yüklə, yayımla və sonda link aç</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#builder">M3U Düzəlt</a>
+        <a href="#player">Yayım Pleyeri</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section id="builder" class="card">
+      <div class="card-head">
+        <h2>1. Əsl M3U Siyahısı Düzəlt</h2>
+        <span id="itemCount" class="pill">0 kanal</span>
+      </div>
+
+      <form id="addChannelForm" class="form-grid">
+        <div class="field">
+          <label for="chName">Kanal / Video adı</label>
+          <input type="text" id="chName" placeholder="Məs: Aura Window Mix və ya Kanal 1" required />
+        </div>
+
+        <div class="field">
+          <label for="chGroup">Qrup adı (opsional)</label>
+          <input type="text" id="chGroup" placeholder="Məs: Musiqi, TV, Test" />
+        </div>
+
+        <div class="field">
+          <label for="chLogo">Logo URL (opsional)</label>
+          <input type="url" id="chLogo" placeholder="https://.../logo.png" />
+        </div>
+
+        <div class="field">
+          <label for="chUrl">Yayım / Video URL (.m3u8, .mp4, .webm)</label>
+          <input type="url" id="chUrl" placeholder="https://.../stream.m3u8 və ya video.mp4" required />
+        </div>
+
+        <div class="field full">
+          <button type="submit" class="btn btn-primary">+ Siyahıya Əlavə Et</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <button type="button" id="loadSampleBtn" class="btn btn-secondary">Nümunə siyahı qoy</button>
+        <button type="button" id="downloadM3uBtn" class="btn btn-success">.m3u Fayl Yüklə</button>
+        <button type="button" id="copyM3uBtn" class="btn btn-secondary">Mətni Kopyala</button>
+        <button type="button" id="clearAllBtn" class="btn btn-danger">Hamısını Sil</button>
+      </div>
+
+      <div class="field top-gap">
+        <label for="m3uCode">Hazır `#EXTM3U` kodu (birbaşa dəyişdirə və ya yapışdıra bilərsən)</label>
+        <textarea id="m3uCode" rows="10" spellcheck="false"></textarea>
+      </div>
+
+      <div class="toolbar">
+        <label class="file-btn">
+          Mövcud .m3u / .m3u8 faylı aç
+          <input type="file" id="importM3uFile" accept=".m3u,.m3u8,text/plain" hidden />
+        </label>
+        <button type="button" id="syncFromCodeBtn" class="btn btn-primary">Koddan Siyahını Yenilə</button>
+      </div>
+    </section>
+
+    <section id="player" class="card">
+      <div class="card-head">
+        <h2>2. Yayım Pleyeri və Sonda Link</h2>
+        <span id="playerStatus" class="pill">Hazır</span>
+      </div>
+
+      <div class="video-box">
+        <video id="video" controls playsinline preload="metadata"></video>
+        <div id="endModal" class="end-modal hidden">
+          <div class="end-card">
+            <h3>Yayım / Video Bitdi</h3>
+            <p id="endText">İndi təyin etdiyin linkə baxa bilərsən:</p>
+            <div class="end-btns">
+              <a id="endLinkBtn" href="https://example.com" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+                Linkə Bax
+              </a>
+              <button type="button" id="replayVideoBtn" class="btn btn-secondary">Yenidən Oxut</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="logBox" class="log-box">Kanal seç və ya .m3u siyahısından yayımı başlat.</div>
+
+      <div class="field top-gap">
+        <label for="afterLinkInput">Video / yayım bitəndə açılacaq link (URL)</label>
+        <input type="url" id="afterLinkInput" value="https://example.com" placeholder="https://..." />
+      </div>
+
+      <div class="field">
+        <label>Siyahıdakı Kanallar (kliklə və yayımla)</label>
+        <div id="playlistView" class="playlist-view"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
