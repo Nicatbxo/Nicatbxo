@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="az"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><meta name="description" content="NOVA PARFUM — 50 ml ətirlər və tərəfdaşlıq proqramı">
+<title>NOVA PARFUM — Ətirin öz imzası</title><link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="topline">NOVA PARFUM · 12–31 DEKABR KAMPANİYASI · 5 ƏTİR 50 AZN / 10 ƏTİR 95 AZN</div>
+<header><a class="logo" href="#"><span>N</span><b>NOVA <i>PARFUM</i><small>ƏTİRİN ÖZ İMZASI</small></b></a>
+<nav id="nav"><a href="#catalog">Kataloq</a><a href="#campaign">Kampaniya</a><a href="#partners">Tərəfdaşlıq</a></nav>
+<div class="head-actions"><button id="cartOpen" class="outline">Səbət <b id="cartCount">0</b></button><button id="menu" class="menu">☰</button></div></header>
+<main>
+<section class="hero"><div class="hero-text"><small class="gold">NOVA SIGNATURE COLLECTION</small><h1>Qoxun danışsın.<br><em>İz qoy.</em></h1>
+<p>Öz xarakterinə uyğun ətri kəşf et. 50 ml flakonlarda 50% ətir yağı və 50% ətir suyu tərkibi.</p>
+<div class="actions"><a class="btn goldbtn" href="#catalog">Ətirlərə bax ↗</a><button class="btn ghost" id="quizOpen">30 saniyəyə ətir seç</button></div>
+<div class="stats"><div><b>50 ml</b><small>Hər flakon</small></div><div><b>50/50</b><small>Yağ / ətir suyu</small></div><div><b>2 AZN</b><small>Hər tərəfdaş satışına</small></div></div></div>
+<div class="hero-bottle"><div class="ring"></div><div class="bottle"><div class="cap"></div><div class="neck"></div><div class="glass"><b>NOVA</b><small>PARFUM<br>50 ML</small></div></div><small class="bottle-caption">EAU DE PARFUM · SIGNATURE</small></div></section>
+
+<section id="campaign" class="campaign"><div><small class="gold">MƏHDUD MÜDDƏTLİ TƏKLİF</small><h2>Çox al, <em>sərfəli qazan.</em></h2></div><div class="deal"><b>5 ədəd</b><strong>50 AZN</strong><del>65 AZN</del></div><div class="deal"><b>10 ədəd</b><strong>95 AZN</strong><del>130 AZN</del></div><div class="timer"><small>Kampaniyanın bitməsinə</small><b id="timer">--:--:--</b><small>31 dekabr 2026</small></div></section>
+
+<section class="section" id="catalog"><div class="section-head"><div><small class="gold">THE COLLECTION</small><h2>Ətir <em>kataloqu</em></h2><p>Seç, səbətə əlavə et və sifarişini WhatsApp-la göndər.</p></div><small id="productCount">0 ƏTİR</small></div>
+<div class="tools"><input id="search" type="search" placeholder="Ətir, brend və ya not axtar..."><div id="filters" class="filters"><button class="active" data-cat="Hamısı">Hamısı</button><button data-cat="Kişi">Kişi</button><button data-cat="Qadın">Qadın</button><button data-cat="Unisex">Unisex</button></div></div>
+<div id="products" class="products"><p class="muted">Kataloq yüklənir...</p></div></section>
+
+<section class="quizband"><div><small class="gold">FIND YOUR SIGNATURE</small><h2>Sənin qoxun<br><em>hansı olacaq?</em></h2><p>30 saniyəlik Ətir Seçici ilə zövqünə uyğun seçim et.</p></div><button class="btn goldbtn" id="quizOpen2">Ətir seçicini başlat ↗</button></section>
+<section class="section reviews"><small class="gold">CUSTOMER NOTES</small><h2>Müştəri <em>rəyləri</em></h2><div class="reviewgrid">
+<article><b>★★★★★</b><p>“Qoxusu çox xoşuma gəldi. Gündəlik istifadə üçün uyğundur.”</p><small>Demo rəy — real rəy ilə əvəz edin</small></article>
+<article><b>★★★★★</b><p>“Sifariş prosesi rahat və sürətli oldu.”</p><small>Demo rəy — real rəy ilə əvəz edin</small></article>
+<article><b>★★★★★</b><p>“Hədiyyə üçün seçdim, çox xoş təsir bağışladı.”</p><small>Demo rəy — real rəy ilə əvəz edin</small></article></div></section>
+
+<section class="partner-section" id="partners"><div><small class="gold">NOVA PARTNER CLUB</small><h2>Satış et.<br><em>Qazan.</em></h2><p>Öz promo kodunla müştəri yönləndir. Admin tərəfindən təsdiqlənmiş hər 50 ml ətir satışına 2 AZN komissiya qazan.</p><ul><li>Hər təsdiqlənmiş ətirə <b>2 AZN</b></li><li>Minimum çıxarış <b>10 AZN</b></li><li>Balans və satış izləmə</li><li>Çıxarış sorğusu WhatsApp-a göndərilir</li></ul></div>
+<form id="partnerForm" class="partnerbox">
+<h3>Tərəfdaş kabineti</h3>
+<label>Ad və soyad<input id="partnerName" required placeholder="Ad Soyad" autocomplete="name"></label>
+<label>Şifrə<input id="partnerPassword" type="password" required minlength="6" placeholder="Ən azı 6 simvol" autocomplete="new-password"></label>
+<label>Admin təsdiq kodu<input id="partnerCode" placeholder="Adminin verdiyi kod"></label>
+<button class="btn goldbtn wide">Qeydiyyat / Kabinetə giriş</button>
+<div id="partnerPanel"></div>
+<small class="muted">Yeni hesab əvvəlcə admin təsdiqini gözləyir. Təsdiq kodunu almaq üçün adminlə WhatsApp vasitəsilə əlaqə saxla.</small>
+</form></section>
+</main>
+<footer><a class="logo" href="#"><span>N</span><b>NOVA <i>PARFUM</i><small>ƏTİRİN ÖZ İMZASI</small></b></a><p>Şamaxı və onlayn sifarişlər · Bütün rayonlara çatdırılma</p><a href="https://wa.me/994771756163" target="_blank">WhatsApp: 077 175 61 63 ↗</a><small>© 2026 NOVA PARFUM</small></footer>
+
+<div id="shade" class="shade"></div><aside id="drawer" class="drawer"><div class="drawerhead"><div><small class="gold">YOUR SELECTION</small><h3>Səbətim (<span id="drawerCount">0</span>)</h3></div><button id="cartClose" class="x">×</button></div><div id="cartItems" class="cartitems"><p class="muted">Səbət boşdur.</p></div><div class="cartfoot"><small class="gold">5 ədəd = 50 AZN · 10 ədəd = 95 AZN</small><p>Məhsullar <b id="subtotal">0.00 AZN</b></p><h3>Yekun <strong id="total">0.00 AZN</strong></h3><button id="checkoutOpen" class="btn goldbtn wide">Sifarişi rəsmiləşdir</button></div></aside>
+
+<div id="checkoutModal" class="modal"><div class="modalbox"><button class="x closemodal">×</button><small class="gold">ORDER DETAILS</small><h2>Sifarişi <em>tamamla</em></h2><form id="checkoutForm"><label>Ad və soyad<input id="customerName" required></label><label>Telefon<input id="customerPhone" required placeholder="077 XXX XX XX"></label><label>Çatdırılma ünvanı<textarea id="customerAddress" required rows="2"></textarea></label><label>Tərəfdaş promo kodu (varsa)<input id="orderPromo"></label><p>Yekun: <b id="checkoutTotal">0.00 AZN</b></p><button class="btn goldbtn wide">Sifarişi qeyd et və WhatsApp-a keç</button></form></div></div>
+
+<div id="quizModal" class="modal"><div class="modalbox"><button class="x closemodal">×</button><small class="gold">NOVA SCENT FINDER</small><div class="progress"><span id="quizProgress"></span></div><div id="quizContent"></div></div></div>
+<div id="adminModal" class="modal"><div class="modalbox adminbox"><button class="x closemodal">×</button><small class="gold">PRIVATE AREA</small><h2>Admin <em>paneli</em></h2><form id="adminLogin"><label>Admin açarı<input id="adminKey" type="password" required></label><button class="btn goldbtn wide">Daxil ol</button></form><div id="adminContent"></div></div></div>
+<button id="adminShortcut" class="adminshortcut" title="Admin">✦</button><div id="toast" class="toast"></div>
+<script src="app.js"></script><script src="enhancements.js"></script></body></html>
